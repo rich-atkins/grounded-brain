@@ -1,0 +1,248 @@
+{
+  "spec": "grounded-hash/1",
+  "text_vectors": [
+    {
+      "name": "plain",
+      "input": "hello",
+      "normalised": "hello",
+      "hash": "sha256:2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+    },
+    {
+      "name": "crlf_and_final_newline",
+      "input": "hello\r\nworld\r\n",
+      "normalised": "hello\nworld",
+      "hash": "sha256:26c60a61d01db5836ca70fefd44a6a016620413c8ef5f259a6c5612d4f79d3b8"
+    },
+    {
+      "name": "lf_equivalent_of_crlf",
+      "input": "hello\nworld",
+      "normalised": "hello\nworld",
+      "hash": "sha256:26c60a61d01db5836ca70fefd44a6a016620413c8ef5f259a6c5612d4f79d3b8"
+    },
+    {
+      "name": "trailing_whitespace_and_blank_lines",
+      "input": "a  \nb\t\n\n\n",
+      "normalised": "a\nb",
+      "hash": "sha256:7e18f737311b2dc3b2f269dd78396b0351f14fb66efa879f768cb23181883c78"
+    },
+    {
+      "name": "lone_cr",
+      "input": "line\rold-mac",
+      "normalised": "line\nold-mac",
+      "hash": "sha256:d146cc34af25a3698aa0ac10169ccf4456b3afc056bcd942e9a245a4b94bfe73"
+    },
+    {
+      "name": "leading_blank_lines_kept",
+      "input": "\n\nx",
+      "normalised": "\n\nx",
+      "hash": "sha256:5a3e1aab82a935c2959797587a331e1ed416c07a305cf97dcea255f22ceb6efe"
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "normalised": "",
+      "hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "unicode",
+      "input": "Zürich, café, naïve\n",
+      "normalised": "Zürich, café, naïve",
+      "hash": "sha256:2020581b6eb53b2749b688009cbdee47f945c4badefd86a50e6bb08a72fa1ebc"
+    }
+  ],
+  "document_vector": {
+    "path": "runbook.md",
+    "input": "---\ntitle: Runbook\nowner: Priya Shah\n---\nIntro line.\n\n# Runbook\n\nStep one.  \n\n## Rollback\r\n\r\nRun the revert job.\n",
+    "note_hash": "sha256:7b5697cfc41bf229fdc9be5a6f1fefaa10b9a88d2b02f527d7b6da19a62e755d",
+    "sections": [
+      {
+        "citation_id": "runbook.md",
+        "text": "Intro line.",
+        "hash": "sha256:65708da2514d2f1c264777f6f85f99911132682d3768a09eb43b9a6205fff50a"
+      },
+      {
+        "citation_id": "runbook.md#runbook",
+        "text": "# Runbook\n\nStep one.  ",
+        "hash": "sha256:7543715163374c0142def8ba4f1bfab3ba831d959377aa0daacbefe599d8fcba"
+      },
+      {
+        "citation_id": "runbook.md#rollback",
+        "text": "## Rollback\n\nRun the revert job.",
+        "hash": "sha256:902fa9b32076e56ed633a7ad8e7c2fbc63720bec55fb5e65f6fbc9a8845cf2f6"
+      }
+    ]
+  },
+  "split_vectors": [
+    {
+      "name": "dup_headings",
+      "path": "dup_headings.md",
+      "input": "# A\n\none\n\n## Notes\n\nx\n\n## Notes\n\ny\n",
+      "sections": [
+        {
+          "citation_id": "dup_headings.md#a",
+          "hash": "sha256:9bcb4edaec6c3a6283b7ba253ca749cc73de9a586b44c05443850c63e9a3d84b"
+        },
+        {
+          "citation_id": "dup_headings.md#notes",
+          "hash": "sha256:5028bb12c7cdc1afa60c52f1aab20f50714764615b5807df1899a9700738f98f"
+        },
+        {
+          "citation_id": "dup_headings.md#notes",
+          "hash": "sha256:c42be42f74619b0d3fc5f0c7deff74af9d89af61efc47864a1a75088517bb27e"
+        }
+      ]
+    },
+    {
+      "name": "crlf_frontmatter",
+      "path": "crlf_frontmatter.md",
+      "input": "---\r\ntitle: T\r\nowner: A\r\n---\r\n# H\r\n\r\nbody\r\n",
+      "sections": [
+        {
+          "citation_id": "crlf_frontmatter.md#h",
+          "hash": "sha256:a6b57aff9d8fd7e4e704954430a7e904288ae5649c656a3ca243c48a0805947e"
+        }
+      ]
+    },
+    {
+      "name": "bom",
+      "path": "bom.md",
+      "input": "﻿---\ntitle: T\n---\n# H\n\nbody\n",
+      "sections": [
+        {
+          "citation_id": "bom.md",
+          "hash": "sha256:5146733e3bac2dd627ec658a11970425702604f32a352014bc88e7ce2e2cae9d"
+        },
+        {
+          "citation_id": "bom.md#h",
+          "hash": "sha256:a6b57aff9d8fd7e4e704954430a7e904288ae5649c656a3ca243c48a0805947e"
+        }
+      ]
+    },
+    {
+      "name": "ws_edges",
+      "path": "ws_edges.md",
+      "input": "# H\n   \n\nbody  \n \t\n## I\n\t\nmore\n",
+      "sections": [
+        {
+          "citation_id": "ws_edges.md#h",
+          "hash": "sha256:1e3486b9b3e2057a47b34960d9bf5ede7b53d3b8d5e2aeb4bfb39c7fae85f2a1"
+        },
+        {
+          "citation_id": "ws_edges.md#i",
+          "hash": "sha256:cca0720b915538f05ae0ccc2391c1c97a93fafa4d2cf05405574e283bd81a9a1"
+        }
+      ]
+    },
+    {
+      "name": "trailing_hash_heading",
+      "path": "trailing_hash_heading.md",
+      "input": "# Title ##\n\nx\n",
+      "sections": [
+        {
+          "citation_id": "trailing_hash_heading.md#title",
+          "hash": "sha256:fb10cc8df906c8618e63db0556388cfa136099da0fcbaaa935fd66be480aa1e4"
+        }
+      ]
+    },
+    {
+      "name": "hr_in_body",
+      "path": "hr_in_body.md",
+      "input": "---\ntitle: T\n---\nintro\n\n---\n\n# H\n\ny\n",
+      "sections": [
+        {
+          "citation_id": "hr_in_body.md",
+          "hash": "sha256:33777e4bba5b58c57cf5cf05c09478771e25401c3f61112d1d20524aa09fd333"
+        },
+        {
+          "citation_id": "hr_in_body.md#h",
+          "hash": "sha256:374896165148c3935fe1f30324f6415abae20091e38e7c983210df405fd890fe"
+        }
+      ]
+    },
+    {
+      "name": "empty_preamble",
+      "path": "empty_preamble.md",
+      "input": "\n\n\n# H\n\nx",
+      "sections": [
+        {
+          "citation_id": "empty_preamble.md#h",
+          "hash": "sha256:5d6bfd8ebd09aa292f87ac2cfedf480abba515d23c0c205194a4d0d16c2ccd53"
+        }
+      ]
+    },
+    {
+      "name": "no_trailing_nl",
+      "path": "no_trailing_nl.md",
+      "input": "# H\nx",
+      "sections": [
+        {
+          "citation_id": "no_trailing_nl.md#h",
+          "hash": "sha256:95ea11578ae83f3b297e9b8e8f44c6a838fb4441cbfb922fd6d5c4282cae155c"
+        }
+      ]
+    },
+    {
+      "name": "u2028",
+      "path": "u2028.md",
+      "input": "# H\n\nline two\n\n## J\n\nz\n",
+      "sections": [
+        {
+          "citation_id": "u2028.md#h",
+          "hash": "sha256:2568365083f3474cdd364708da0c48a8b8021a1a565d8c3eccdd9505f5dce2d4"
+        },
+        {
+          "citation_id": "u2028.md#j",
+          "hash": "sha256:3b81676830b33fc98de27462f6d99d088c18626c0eb925b2b3c1a5f80baf5268"
+        }
+      ]
+    },
+    {
+      "name": "formfeed",
+      "path": "formfeed.md",
+      "input": "# H\n\na\fb\n",
+      "sections": [
+        {
+          "citation_id": "formfeed.md#h",
+          "hash": "sha256:04242557d75af7ca4cce305957635a943bf7f91b7214ad3e0cb988db9e225e43"
+        }
+      ]
+    },
+    {
+      "name": "only_frontmatter",
+      "path": "only_frontmatter.md",
+      "input": "---\ntitle: T\n---\n",
+      "sections": []
+    },
+    {
+      "name": "heading_no_space",
+      "path": "heading_no_space.md",
+      "input": "#Nope\n\n# Yes\n\nx\n",
+      "sections": [
+        {
+          "citation_id": "heading_no_space.md",
+          "hash": "sha256:e424d5aee6501819ae1e637bae9c72905f515c7cee9ce8edc037b95c76c4e292"
+        },
+        {
+          "citation_id": "heading_no_space.md#yes",
+          "hash": "sha256:3b248a8c3a7d81dff117933eac5b2c27c685a36da25847b7a4b63b58a94ca848"
+        }
+      ]
+    },
+    {
+      "name": "fence",
+      "path": "fence.md",
+      "input": "# H\n\n```\n# not a heading\n```\n",
+      "sections": [
+        {
+          "citation_id": "fence.md#h",
+          "hash": "sha256:917d259a3eb96d96cd059a91b26a02c5ecde0a25840eb87c34fb0775b0c9f3fb"
+        },
+        {
+          "citation_id": "fence.md#not-a-heading",
+          "hash": "sha256:a7fbe302a78f22b68d66e0aaf6db05c113bcaebdfaf888f906db6d6397ef4282"
+        }
+      ]
+    }
+  ],
+  "split_vectors_note": "Edge cases for section splitting. Inputs are the decoded file text after universal-newline reading. Duplicate headings produce duplicate citation ids (a writer must refuse an ambiguous id). U+2028 and form feed are NOT line breaks. A heading-like line inside a code fence IS a heading in /1."
+}

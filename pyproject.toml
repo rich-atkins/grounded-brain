@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "grounded-brain"
+version = "0.1.0"
+description = "Hash-checked writes for a shared markdown brain: an MCP server where every write must prove nothing moved since it was read."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Richard Atkins" }]
+requires-python = ">=3.10"
+keywords = ["mcp", "model-context-protocol", "knowledge-base", "optimistic-concurrency", "agents", "evals"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "mcp>=2.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+grounded-brain = "grounded_brain.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/rich-atkins/grounded-brain"
+Issues = "https://github.com/rich-atkins/grounded-brain/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/grounded_brain"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "evals"]
