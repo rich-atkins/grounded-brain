@@ -1,0 +1,7 @@
+# Write ladder for the demo brain. First matching rule wins; a path no rule
+# matches is read_only. This file is hidden, so no tool can write to it.
+rules:
+  - {path: "decisions/**", rung: read_only}     # ADRs change by human review only
+  - {path: "journal/**",   rung: append_only}   # entries interleave; edits are proposals
+  - {path: "runbooks/**",  rung: direct}        # earned: hash-checked writes land directly
+  - {path: "context/**",   rung: propose}       # default: a human applies the change
